@@ -1,0 +1,55 @@
+Telegram Bot 配置说明
+====================
+
+您已经提供了：
+- Bot Token: 8398776420:AAETRhhGiiMfYGNSkN2vU3Lm2KHQ_uskFM4
+- 群组链接: https://t.me/+grhM7n5fhoNhYTE1
+
+现在需要获取群组的数字 Chat ID：
+
+方法 1：通过 API 获取（推荐）
+---------------------------
+1. 确保您的 Bot 已经添加到群组中
+2. 在群组中发送任意消息（如：/start）
+3. 在浏览器中访问以下 URL（将 YOUR_BOT_TOKEN 替换为您的 Bot Token）：
+   https://api.telegram.org/bot8398776420:AAETRhhGiiMfYGNSkN2vU3Lm2KHQ_uskFM4/getUpdates
+
+4. 在返回的 JSON 中查找 "chat":{"id":-123456789} 这样的字段
+5. 这个数字（通常是负数，如 -1001234567890）就是群组的 Chat ID
+
+方法 2：使用 @userinfobot
+---------------------------
+1. 在群组中添加 @userinfobot
+2. 在群组中发送任意消息
+3. @userinfobot 会回复群组信息，其中包含 Chat ID
+
+方法 3：使用 @RawDataBot
+---------------------------
+1. 在群组中添加 @RawDataBot
+2. 在群组中发送任意消息
+3. @RawDataBot 会回复原始数据，其中包含 Chat ID
+
+配置步骤
+--------
+1. 打开程序
+2. 在 Select 按钮下方找到 "Telegram 通知" 开关
+3. 勾选 "Telegram 通知" 开关
+4. 在 "Bot Token" 输入框中输入：8398776420:AAETRhhGiiMfYGNSkN2vU3Lm2KHQ_uskFM4
+5. 在 "Chat ID" 输入框中输入获取到的数字 ID（如：-1001234567890）
+6. 配置会自动保存
+
+测试
+----
+配置完成后，当警报响起时，程序会自动发送消息到 Telegram 群组。
+
+消息格式：
+- 警报响起：🚨 警报响起 + 序号 + 时间
+- 警报停止：✅ 警报停止 + 序号 + 总时长 + 开始时间 + 结束时间
+
+注意事项
+--------
+- Chat ID 必须是数字（群组通常是负数）
+- 确保 Bot 有权限在群组中发送消息
+- 如果发送失败，程序会自动重试 3 次
+- 所有配置会自动保存到 mega_detection_config.json 文件中
+

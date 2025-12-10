@@ -1,0 +1,17 @@
+{
+  "detection_region": {
+    "x": 1417,
+    "y": 234,
+    "width": 503,
+    "height": 126
+  },
+  "window_position": {
+    "x": 1362,
+    "y": 404
+  },
+  "telegram": {
+    "enabled": true,
+    "bot_token": "8398776420:AAETRhhGiiMfYGNSkN2vU3Lm2KHQ_uskFM4",
+    "chat_id": "-5079280963"
+  }
+}
